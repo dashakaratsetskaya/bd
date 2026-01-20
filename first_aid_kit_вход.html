@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашняя аптечка - Вход</title>
+    <style>
+    :root {
+        --white: #ffffff;
+        --blue: #4aa3ff;
+        --red: #ff4d4d;
+        --green: #4caf50;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background-color: var(--white);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 10px; /* отступ для маленьких экранов */
+    }
+
+    .container {
+        background-color: var(--white);
+        border-radius: 12px;
+        padding: 30px 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: 100%;
+      max-width: 400px; /* адаптивная ширина */
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--blue);
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+        font-size: 14px;
+    }
+
+    input {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 5px rgba(74,163,255,0.5);
+    }
+
+    .btn {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: var(--blue);
+      color: var(--white);
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background-color: #1f7de7;
+    }
+
+    .error {
+      color: var(--red);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .success {
+      color: var(--green);
+      font-size: 13px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .register-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Медиазапросы для мобильных устройств */
+    @media (max-width: 480px) {
+        .container {
+            padding: 20px 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        input, .btn {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        label {
+            font-size: 13px;
+        }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Вход</h2>
+    <form id="loginForm">
+      <div class="error" id="errorMsg"></div>
+      <div class="success" id="successMsg"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Введите email" required>
+
+      <label for="password">Пароль</label>
+      <input type="password" id="password" placeholder="Введите пароль" required>
+
+      <button type="submit" class="btn">Войти</button>
+    </form>
+    <div class="register-link">
+      Нет аккаунта? <a onclick="location.href='first_aid_kit_регистрация.html'" href="#">Зарегистрироваться</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMsg.textContent = '';
+      successMsg.textContent = '';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if(!email || !password) {
+        errorMsg.textContent = 'Пожалуйста, заполните все поля';
+        return;
+      }
+
+      successMsg.textContent = 'Вход успешен!';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
